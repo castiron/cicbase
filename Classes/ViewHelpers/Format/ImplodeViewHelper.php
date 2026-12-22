@@ -20,7 +20,7 @@ class ImplodeViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHel
 	    $prependToLast = $this->arguments['prependToLast'];
 
 		if ($prependToLast) {
-			$len = count($array);
+			$len = count($array ?? []);
 			$vals = array_values($array);
 
 			switch ($len) {

@@ -152,7 +152,7 @@ class SolrService {
 	 *  @return boolean
 	 */
 	public function hasFilters() {
-		return count($this->filters) ? true : false;
+		return count($this->filters ?? []) ? true : false;
 	}
 
 	/**
@@ -236,7 +236,7 @@ class SolrService {
 	 *
 	 */
 	protected function hasSorting() {
-		return is_array($this->sorting) && count($this->sorting);
+		return is_array($this->sorting) && count($this->sorting ?? []);
 	}
 
 
@@ -304,7 +304,7 @@ class SolrService {
 		}
 
 		$values = $newVals;
-		$length = count($values);
+		$length = count($values ?? []);
 		if($length == 0){
 			return '';
 		}
@@ -387,7 +387,7 @@ class SolrService {
 			$sortArray = $this->sorting;
 
 			// Handle the case where the sorting array is like array('field', 'asc') instead of array('field' => 'asc')
-			if (count($sortArray) == 2 && is_numeric(key($sortArray))) {
+			if (count($sortArray ?? []) == 2 && is_numeric(key($sortArray))) {
 				$sortArray = array($sortArray[0] => $sortArray[1]);
 			}
 
@@ -426,7 +426,7 @@ class SolrService {
         $queryBuilder->useSpellcheckingFromTypoScript();
         $query = $queryBuilder->getQuery();
 
-        if (is_array($this->filters) && count($this->filters) > 0) {
+        if (is_array($this->filters) && count($this->filters ?? []) > 0) {
             foreach ($this->filters as $filter) {
 				$query->addFilterQuery(['key' => md5($filter), 'query' => $filter]);
             }

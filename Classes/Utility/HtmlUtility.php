@@ -23,7 +23,7 @@ class HtmlUtility {
             /**
              * If an empty array is passed, remove every attribute
              */
-            if (!count($attributes)) {
+            if (!count($attributes ?? [])) {
                 static::removeAllAttributes($element, $whitelist);
                 return;
             }

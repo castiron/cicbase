@@ -60,7 +60,7 @@ class AbstractArray implements \Iterator, \ArrayAccess, \Countable {
 	}
 
 	public function count() {
-		return count($this->storage);
+		return count($this->storage ?? []);
 	}
 
 

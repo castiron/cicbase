@@ -47,7 +47,7 @@ class ValidatorResolver extends \TYPO3\CMS\Extbase\Validation\ValidatorResolver 
 					$objectValidator->addPropertyValidator($classPropertyName, $collectionValidator);
 				} elseif (class_exists($propertyTargetClassName) && !\TYPO3\CMS\Extbase\Utility\TypeHandlingUtility::isCoreType($propertyTargetClassName) && $this->objectManager->isRegistered($propertyTargetClassName) && $this->objectManager->getScope($propertyTargetClassName) === \TYPO3\CMS\Extbase\Object\Container\Container::SCOPE_PROTOTYPE) {
 					$validatorForProperty = $this->getBaseValidatorConjunction($propertyTargetClassName, $validationGroups);
-					if (count($validatorForProperty) > 0) {
+					if (count($validatorForProperty ?? []) > 0) {
 						$objectValidator->addPropertyValidator($classPropertyName, $validatorForProperty);
 					}
 				}

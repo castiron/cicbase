@@ -100,7 +100,7 @@ class TemplateParser extends \TYPO3Fluid\Fluid\Core\Parser\TemplateParser {
 	 * @return bool
 	 */
 	protected function hasCustomNamespaces() {
-		return isset($this->extensionSettings['fluidNamespaces']) && count($this->extensionSettings['fluidNamespaces']);
+		return isset($this->extensionSettings['fluidNamespaces']) && count($this->extensionSettings['fluidNamespaces'] ?? []);
 	}
 
 	/**

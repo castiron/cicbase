@@ -70,7 +70,7 @@ class ForChunkViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHe
 		$iterationData = array(
 			'index' => 0,
 			'cycle' => 1,
-			'total' => count($each)
+			'total' => count($each ?? [])
 		);
 
 		if($chunkSize) {

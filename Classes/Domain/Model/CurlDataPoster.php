@@ -40,7 +40,7 @@ class CurlDataPoster extends AbstractDataPoster {
 
         curl_setopt_array($ch, [
             CURLOPT_URL => $endpoint,
-            CURLOPT_POST => count($data),
+            CURLOPT_POST => count($data ?? []),
             CURLOPT_POSTFIELDS => $request,
             CURLOPT_USERAGENT => 'TYPO3 Web Form',
         ]);

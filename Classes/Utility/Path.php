@@ -68,7 +68,7 @@ class Path {
 	 */
 	public static function make() {
 		$args = func_get_args();
-		if (!count($args)) return '';
+		if (!count($args ?? [])) return '';
 
 		$parts = array();
 		foreach ($args as $arg) {

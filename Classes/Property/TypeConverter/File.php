@@ -149,7 +149,7 @@ class File extends \TYPO3\CMS\Extbase\Property\TypeConverter\PersistentObjectCon
 				 fileMaxSize value in the settings section of your extension typoscript, or in the file type converter
 				 configuration.', 1337043345);
 			}
-			if (!is_array($allowedTypes) && count($allowedTypes) == 0) {
+			if ($allowedTypes === null) {
 				throw new \TYPO3\CMS\Extbase\Configuration\Exception('Before you can use the file type converter, you must configure
 				 fileAllowedMime settings section of your extension typoscript, or in the file type converter
 				 configuration.', 1337043346);

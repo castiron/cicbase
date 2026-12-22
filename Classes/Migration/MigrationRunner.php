@@ -124,7 +124,7 @@ class MigrationRunner {
             $migrationStatuses[$ext] = array();
             foreach ($migrations as $ts => $migrationName) {
                 $rows = $this->dbQuery('findMigration', array(':version' => $ts, ':ext_key' => $ext));
-                $migrationStatuses[$ext][$migrationName] = count($rows) ? 'completed' : 'pending';
+                $migrationStatuses[$ext][$migrationName] = count($rows ?? []) ? 'completed' : 'pending';
             }
         }
         return $migrationStatuses;
@@ -135,7 +135,7 @@ class MigrationRunner {
      */
     protected function getLastRunMigrationFor() {
         $rows = $this->dbQuery('lastRunMigration', array(':ext_key' => $this->currentRunExtKey));
-        if(count($rows) == 1) {
+        if(count($rows ?? []) == 1) {
             $version = $rows[0]['version'];
             return $this->getMigrationFromVersion($version);
         }
@@ -318,7 +318,7 @@ class MigrationRunner {
             ':version' => self::getTimestampFromMigration($migration),
             ':ext_key' => $this->currentRunExtKey,
         ));
-        return !(count($rows) > 0);
+        return !(count($rows ?? []) > 0);
     }
 
     /**

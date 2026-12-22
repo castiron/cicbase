@@ -96,7 +96,7 @@ abstract class AbstractMigration implements MigrationInterface {
         $select = implode(', ', $sourceSelects);
 
         $sourceRows = $this->db->exec_SELECTgetRows($select, $source, '');
-        if (!count($sourceRows)) {
+        if (!count($sourceRows ?? [])) {
             $this->success("Nothing to copy from $source to $destination");
             return TRUE;
         }

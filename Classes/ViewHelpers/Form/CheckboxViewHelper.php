@@ -57,7 +57,7 @@ class CheckboxViewHelper extends AbstractFormFieldViewHelper {
 	public function render() {
 		$content = '';
 		$options = $this->getOptions();
-		$multiple = count($options) > 1;
+		$multiple = count($options ?? []) > 1;
 		foreach($this->getOptions() as $value => $labelString) {
 			$inputTag = $this->renderInputTag($value, $multiple);
 			$labelAttributes['class'] = 'checkbox';

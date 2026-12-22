@@ -55,7 +55,7 @@ class DigitalAssetRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 		$damArray = \tx_dam_db::getReferencedFiles($table, $uid, $ident, 'tx_dam_mm_ref', 'tx_dam.*', array(), '', $orderBy, $limit);
 		$rows = $damArray['rows'];
 		
-		if (count($rows) > 0) {
+		if (count($rows ?? []) > 0) {
 			// dataMapper is a singleton
 			$dataMapper = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance('TYPO3\CMS\Extbase\Persistence\Generic\Mapper\DataMapper');
 			$objects = $dataMapper->map('CIC\Cicbase\Domain\Model\DigitalAsset', $rows);
@@ -83,7 +83,7 @@ class DigitalAssetRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 	 */
 	public static function getOne($table, $uid, $ident, $orderBy = '') {
 		$objects = \Tx_ExtbaseDam_Utility_Dam::get($table, $uid, $ident, 1, $orderBy);
-		return count($objects) > 0 ? $objects[0] : null;
+		return count($objects ?? []) > 0 ? $objects[0] : null;
 	}
 	
 	/**
@@ -111,7 +111,7 @@ class DigitalAssetRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 			return array(); // If the path is destroyed by the preg_replace call, don't return all records globally
 		}
 		$rows = \tx_dam_db::getDataWhere('*', 'file_path LIKE \''.$path . '%\''.$additionalWhere, '', $orderBy, $limit);
-		if (count($rows) > 0) {
+		if (count($rows ?? []) > 0) {
 			// dataMapper is a singleton
 			$dataMapper = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance('TYPO3\CMS\Extbase\Persistence\Generic\Mapper\DataMapper');
 			$objects = $dataMapper->map('CIC\Cicbase\Domain\Model\DigitalAsset', $rows);
@@ -137,7 +137,7 @@ class DigitalAssetRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 	 */
 	public static function getOneByPath($path, $orderBy = '') {
 		$objects = \Tx_ExtbaseDam_Utility_Dam::getByPath($path, $orderBy, 1);
-		return count($objects) > 0 ? $objects[0] : null;
+		return count($objects ?? []) > 0 ? $objects[0] : null;
 	}
 	
 	/**

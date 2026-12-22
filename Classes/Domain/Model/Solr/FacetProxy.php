@@ -37,7 +37,7 @@ class FacetProxy {
         /**
          * Already fetched these
          */
-        if (count($this->options)) {
+        if (count($this->options ?? [])) {
             return $this->options;
         }
 

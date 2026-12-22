@@ -30,15 +30,6 @@ namespace CIC\Cicbase\Service;
 		 */
 use \Symfony\Component\Yaml\Parser;
 
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('cicbase') . '/Vendor/symfony-yaml/Dumper.php');
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('cicbase') . '/Vendor/symfony-yaml/Escaper.php');
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('cicbase') . '/Vendor/symfony-yaml/Unescaper.php');
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('cicbase') . '/Vendor/symfony-yaml/Inline.php');
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('cicbase') . '/Vendor/symfony-yaml/Parser.php');
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('cicbase') . '/Vendor/symfony-yaml/Yaml.php');
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('cicbase') . '/Vendor/symfony-yaml/Exception/ExceptionInterface.php');
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('cicbase') . '/Vendor/symfony-yaml/Exception/DumpException.php');
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('cicbase') . '/Vendor/symfony-yaml/Exception/ParseException.php');
 
 class YamlParserService {
 

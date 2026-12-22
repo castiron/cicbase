@@ -339,7 +339,7 @@ class EmailService implements \TYPO3\CMS\Core\SingletonInterface
 		$extbaseFrameworkConfiguration = $this->getTyposcriptForExtension($ext);
 		$rootPaths = self::grabRootPathsFromExtConf($extbaseFrameworkConfiguration);
 
-		if (!count($rootPaths)) return FALSE;
+		if (!count($rootPaths ?? [])) return FALSE;
 
 		$extSettings = $extbaseFrameworkConfiguration['settings'];
 		if (!isset($extSettings['email']['templates'][$key])) return FALSE;
@@ -392,7 +392,7 @@ class EmailService implements \TYPO3\CMS\Core\SingletonInterface
 
 		if (isset($cicbaseSettings['emailTemplateOverrides']['extensions'])) {
 			$exts = $cicbaseSettings['emailTemplateOverrides']['extensions'];
-			if (!is_array($exts) || !count($exts)) {
+			if (!is_array($exts) || !count($exts ?? [])) {
 				return array();
 			}
 		}
@@ -553,7 +553,7 @@ class EmailService implements \TYPO3\CMS\Core\SingletonInterface
 
 		$rootPaths = $this->getTemplateRootPaths();
 
-		if (!count($rootPaths)) return FALSE;
+		if (!count($rootPaths ?? [])) return FALSE;
 
 		$file = self::findRealTemplateFile($rootPaths, $this->templates[$templateName]);
 		if ($file) {
@@ -636,7 +636,7 @@ class EmailService implements \TYPO3\CMS\Core\SingletonInterface
 	 */
 	public function hasAllowedList()
 	{
-		return count($this->allowedList) > 0;
+		return count($this->allowedList ?? []) > 0;
 	}
 
 	/**
@@ -644,7 +644,7 @@ class EmailService implements \TYPO3\CMS\Core\SingletonInterface
 	 */
 	public function hasDefaultSender()
 	{
-		return count($this->defaultSender) > 0;
+		return count($this->defaultSender ?? []) > 0;
 	}
 
 	/**

@@ -29,7 +29,7 @@ class EmailTemplateController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
 		$keys = $this->emailService->getAvailableTemplateKeys();
 		$this->view->assignMultiple(array(
 			'templateKeys' => $keys,
-			'noKeys' => ! count($keys)
+			'noKeys' => ! count($keys ?? [])
 		));
 	}
 

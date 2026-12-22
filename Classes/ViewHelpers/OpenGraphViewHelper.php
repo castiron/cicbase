@@ -57,7 +57,7 @@ class OpenGraphViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewH
 	 */
 	public function render() {
 		$tags = $this->generateTags();
-		if(count($tags)) {
+		if(count($tags ?? [])) {
 			if($this->arguments['merge']) {
 				$tags = $this->mergeWithStashedTags($tags);
 			}
@@ -215,7 +215,7 @@ class OpenGraphViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewH
 	protected function mergeWithStashedTags($data) {
 		$out = $data;
 		$existing = $this->getStashedMergeableTags();
-		if(count($existing)) {
+		if(count($existing ?? [])) {
 			foreach($existing as $k => $v) {
 				if($data[$k]) {
 					switch($this->getMergeStrategyForField($k)) {

@@ -58,7 +58,7 @@ class ForCommaListViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractVi
 		$iterationData = array(
 			'index' => 0,
 			'cycle' => 1,
-			'total' => count($each)
+			'total' => count($each ?? [])
 		);
 	
 		$output = '';

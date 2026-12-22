@@ -21,16 +21,19 @@ class FileViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractTagBasedVi
 		$this->registerTagAttribute('rel', 'string', 'Specifies the relationship between the current document and the linked document');
 		$this->registerTagAttribute('rev', 'string', 'Specifies the relationship between the linked document and the current document');
 		$this->registerTagAttribute('target', 'string', 'Specifies where to open the linked document');
+		$this->registerArgument('uri', 'string', 'the URI that will be put in the href attribute of the rendered link tag', TRUE);
+		$this->registerArgument('defaultScheme', 'string', 'scheme the href attribute will be prefixed with if specified $uri does not contain a scheme already', FALSE, 'http');
+		$this->registerArgument('absolute', 'boolean', 'Whether to prefix the base URI', FALSE, TRUE);
 	}
 
 	/**
-	 * @param string $uri the URI that will be put in the href attribute of the rendered link tag
-	 * @param string $defaultScheme scheme the href attribute will be prefixed with if specified $uri does not contain a scheme already
-	 * @param boolean $absolute
 	 * @return string Rendered link
 	 * @api
 	 */
-	public function render($uri, $defaultScheme = 'http', $absolute = TRUE) {
+	public function render() {
+		$uri = $this->arguments['uri'];
+		$defaultScheme = $this->arguments['defaultScheme'];
+		$absolute = $this->arguments['absolute'];
 
 		$uri = \TYPO3\CMS\Core\Utility\GeneralUtility::getFileAbsFileName($uri);
 		$uri = substr($uri, strlen(PATH_site));

@@ -297,7 +297,7 @@ class FileReferenceConverter extends \TYPO3\CMS\Extbase\Property\TypeConverter\P
 			 maxSize value in the settings section of your extension typoscript, or in the file type converter
 			 configuration. You can also get this error if your upload input is not named properly.', 1337043345);
 		}
-		if ((!is_array($allowedTypes) || count($allowedTypes) == 0) && (!isset($conf['dontValidateMime']) || !$conf['dontValidateMime'])) {
+		if ((!is_array($allowedTypes) || count($allowedTypes ?? []) == 0) && (!isset($conf['dontValidateMime']) || !$conf['dontValidateMime'])) {
 			throw new \TYPO3\CMS\Extbase\Configuration\Exception('Before you can use the file type converter, you must configure
 			 allowedMimes settings section of your extension typoscript, or in the file type converter
 			 configuration. You can also get this error if your upload input is not named properly.', 1337043346);

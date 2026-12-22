@@ -26,7 +26,7 @@ class PluralViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelp
 
         // Check items first...
         if($this->arguments['items'] !== null) {
-            $count = @count($this->arguments['items']);
+            $count = @count($this->arguments['items'] ?? []);
         }
 
         // ...then specified count

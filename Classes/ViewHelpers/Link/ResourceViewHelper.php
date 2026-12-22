@@ -39,13 +39,14 @@ class ResourceViewHelper extends \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractTagBas
 
 	public function initializeArguments() {
 		$this->registerUniversalTagAttributes();
+		$this->registerArgument('url', 'string', 'Path appended to the site host', TRUE);
 	}
 
 	/**
-	 * @param string $url
 	 * @return string
 	 */
-	public function render($url) {
+	public function render() {
+		$url = $this->arguments['url'];
 		$uriBuilder = $this->controllerContext->getUriBuilder();
 		$uri = $uriBuilder->setCreateAbsoluteUri(TRUE)->build();
 		$parsed = parse_url($uri);

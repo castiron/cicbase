@@ -16,7 +16,7 @@ class Url {
 
         $params = static::urlToParamsArray($url);
 
-        if(count($params)) {
+        if(count($params ?? [])) {
             $temp = [];
             foreach ($params as $name => $val) {
                 if (in_array($name, $paramNames)) {

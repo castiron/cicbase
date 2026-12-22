@@ -68,7 +68,7 @@ class PaginateController extends \TYPO3\CMS\Fluid\ViewHelpers\Widget\Controller\
 				// @see Typo3DbBackend->getObjectCountByQuery()
 				//
 				$objectArray = $this->objects->toArray();
-				$this->numberOfPages = ceil(count($objectArray) / (integer) $this->configuration['itemsPerPage']);
+				$this->numberOfPages = ceil(count($objectArray ?? []) / (integer) $this->configuration['itemsPerPage']);
 			} else {
 				if ($itemsPerPage) {
 					$query->setLimit($itemsPerPage);

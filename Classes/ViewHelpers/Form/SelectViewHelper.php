@@ -71,7 +71,7 @@ class SelectViewHelper extends \TYPO3\CMS\Fluid\ViewHelpers\Form\SelectViewHelpe
 		// as often as there are elements in the box
 		if ($this->hasArgument('multiple') && $this->arguments['multiple'] !== '') {
 			$content .= $this->renderHiddenFieldForEmptyValue();
-			for ($i = 0; $i < count($options); $i++) {
+			for ($i = 0; $i < count($options ?? []); $i++) {
 				$this->registerFieldNameForFormTokenGeneration($name);
 			}
 		} else {

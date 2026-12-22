@@ -171,9 +171,10 @@ class HashStorage extends \TYPO3\CMS\Extbase\Persistence\ObjectStorage {
 	 * Adds an object in the storage, and optionaly associate it to some data.
 	 *
 	 * @param object $object The object to add.
+	 * @param mixed $information Accepted to match ObjectStorage::attach() and ignored.
 	 * @return void
 	 */
-	public function attach($object) {
+	public function attach($object, $information = null) {
 		$this->offsetSet('', $object);
 	}
 

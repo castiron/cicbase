@@ -75,7 +75,7 @@ trait Database {
          * Table and fieldnames should be "SQL-injection-safe" when supplied to this
          * function (contrary to values in the arrays which may be insecure).
          */
-        if (!is_array($fields_values) || count($fields_values) === 0) {
+        if (!is_array($fields_values) || count($fields_values ?? []) === 0) {
             return null;
         }
 

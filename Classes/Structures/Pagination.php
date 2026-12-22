@@ -59,7 +59,7 @@ class Pagination
     public function getHasPages()
     {
         $this->initialize();
-        return count($this->cachedResult) > 1;
+        return count($this->cachedResult ?? []) > 1;
     }
 
     /**

@@ -63,7 +63,7 @@ abstract class AbstractRepository extends \TYPO3\CMS\Extbase\Persistence\Reposit
 		$result = $closure($context);
 		if ($result) {
 			if ($result instanceof \Countable) {
-				return count($result);
+				return count($result ?? []);
 			} else if (is_object($result) && method_exists($result, 'count')) {
 				return $result->count();
 			} else {

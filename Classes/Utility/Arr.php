@@ -210,8 +210,8 @@ class Arr {
 	 */
 	public static function hasValuesForKeys(array $target, array $keys) {
 		$onlyBykeys = self::filterByKeys($target, $keys);
-		$onlyByKeysCount = count($onlyBykeys);
-		if ($onlyByKeysCount !== count($keys)) return FALSE;
+		$onlyByKeysCount = count($onlyBykeys ?? []);
+		if ($onlyByKeysCount !== count($keys ?? [])) return FALSE;
 		array_walk($onlyBykeys, function(&$k) {$k = trim($k); });
 		return $onlyByKeysCount == count(array_filter($onlyBykeys));
 	}
@@ -382,7 +382,7 @@ class Arr {
 	public static function columnify(array $items, $columnCount)
 	{
 		$colCounts = array_fill(0, $columnCount, 0);
-		for($i = 0; $i < count($items); $i++) {
+		for($i = 0; $i < count($items ?? []); $i++) {
 			$colCounts[$i % $columnCount]++;
 		}
 
@@ -390,7 +390,7 @@ class Arr {
 		$colI = 0;
 		reset($items);
 		while(current($items)) {
-			if(count($cols[$colI]) >= $colCounts[$colI]) {
+			if(count($cols[$colI] ?? []) >= $colCounts[$colI]) {
 				$colI++;
 			}
 
@@ -548,7 +548,7 @@ class Arr {
 		}
 
 		// If there's nowhere left to go, we're done.
-		if (count($index) == 0) {
+		if (count($index ?? []) == 0) {
 			return $array[$key];
 		}
 
