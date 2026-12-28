@@ -5,14 +5,23 @@ use TYPO3\CMS\Extbase\Configuration\ConfigurationManager;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\Object\ObjectManager;
 use TYPO3\CMS\Extbase\Persistence\Generic\PersistenceManager;
+use TYPO3\CMS\Scheduler\Execution;
 
 /**
- * Scheduler task to execute CommandController commands
+ * Base class for scheduler tasks that use Extbase services.
+ *
+ * The scheduler stores tasks with serialize(). Only the task's own settings are
+ * stored (see __sleep()); the services are built again when the scheduler loads
+ * the task (setScheduler()). Storing the services, as this class did while it
+ * extended Extbase's command controller task, puts classes with __wakeup() and
+ * __destruct() into the stored payload, which the scheduler refuses to
+ * deserialize (TYPO3-CORE-SA-2026-018). For the same reason this class must
+ * not define __wakeup() itself.
  *
  * @package cicbase
  * @subpackage Scheduler
  */
-class AbstractTask extends \TYPO3\CMS\Extbase\Scheduler\Task {
+abstract class AbstractTask extends \TYPO3\CMS\Scheduler\Task\AbstractTask {
 
 	/**
 	 * @var \TYPO3\CMS\Extbase\Object\ObjectManager
@@ -49,6 +58,36 @@ class AbstractTask extends \TYPO3\CMS\Extbase\Scheduler\Task {
 	 */
 	public function __construct() {
 		parent::__construct();
+		$this->initializeServices();
+	}
+
+	/**
+	 * Called by the scheduler after it deserializes the task, before execute().
+	 */
+	public function setScheduler() {
+		parent::setScheduler();
+		$this->initializeServices();
+	}
+
+	/**
+	 * Store only the task's own settings: scalars, arrays and the scheduler's
+	 * Execution. Every other object is a service, built again by
+	 * initializeServices().
+	 *
+	 * @return string[]
+	 */
+	public function __sleep() {
+		$stored = array_filter(get_object_vars($this), function ($value) {
+			return !is_object($value) || $value instanceof Execution;
+		});
+		return array_keys($stored);
+	}
+
+	/**
+	 * Builds the services the task uses. Subclasses that need more services
+	 * extend this and call the parent first.
+	 */
+	protected function initializeServices() {
 		$this->objectManager = GeneralUtility::makeInstance(ObjectManager::class);
 		$this->configurationManager = $this->objectManager->get(ConfigurationManager::class);
 		$this->persistenceManager = $this->objectManager->get(PersistenceManager::class);
